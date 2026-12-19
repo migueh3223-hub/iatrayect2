@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maqueta académica del asistente de Biblioteca RIWI.">
+  <title>Asistente del Clan | Biblioteca RIWI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <main class="asistente" id="inicio">
+    <header class="top">
+      <div class="brand-icon">📚</div>
+      <div class="brand-copy">
+        <h1>Asistente del clan</h1>
+        <p><span class="dot"></span> Biblioteca RIWI · Prototipo académico</p>
+      </div>
+      <a class="reset" href="#inicio" title="Reiniciar conversación" aria-label="Volver al inicio">↻</a>
+    </header>
+
+    <p class="aviso"><strong>Antes de comenzar: conoce mis límites.</strong>
+      Soy una maqueta construida únicamente con HTML y CSS. No estoy conectada a una inteligencia artificial ni a una
+      base de datos real. No compartas contraseñas, documentos ni información personal. Si no tengo un dato verificado,
+      te lo diré.</p>
+
+    <section class="chat">
+      <div class="welcome">
+        <span class="spark">✦</span>
+        <h2>¡Hola! ¿En qué puedo ayudarte?</h2>
+        <p>Selecciona una consulta para recorrer la demostración del asistente.</p>
+      </div>
+
+      <div class="quick-questions" id="consultas">
+        <p class="section-label">CONSULTAS DE EJEMPLO</p>
+        <a class="choice" href="#respuesta-libros"><span>📖</span><span><b>¿Qué libros hay
+              disponibles?</b><small>Consultar el catálogo</small></span><span class="arrow">›</span></a>
+        <a class="choice" href="#respuesta-direccion"><span>📍</span><span><b>¿Cuál es la dirección
+              exacta?</b><small>Consultar información no disponible</small></span><span class="arrow">›</span></a>
+        <a class="choice" href="#respuesta-carga"><span>⏳</span><span><b>Ver estado de consulta</b><small>Demostración
+              del estado de carga</small></span><span class="arrow">›</span></a>
+        <a class="choice" href="#respuesta-prestamo"><span>📚</span><span><b>¿Cómo puedo solicitar un
+              préstamo?</b><small>Proceso de préstamo de libros</small></span><span class="arrow">›</span></a>
+        <a class="choice" href="#respuesta-duracion"><span>📅</span><span><b>¿Cuántos días puedo tener un
+              libro?</b><small>Duración de los préstamos</small></span><span class="arrow">›</span></a>
+        <a class="choice" href="#respuesta-renovacion"><span>🔄</span><span><b>¿Puedo renovar un
+              préstamo?</b><small>Renovación de libros</small></span><span class="arrow">›</span></a>
+        <a class="choice" href="#respuesta-inscripcion"><span>📝</span><span><b>¿Qué necesito para
+              inscribirme?</b><small>Registro de nuevos usuarios</small></span><span class="arrow">›</span></a>
+        <a class="choice" href="#respuesta-programacion"><span>💻</span><span><b>¿Tienen libros de
+              programación?</b><small>Consulta de categorías</small></span><span class="arrow">›</span></a>
+      </div>
+
+      <section class="estado empty-state" id="respuesta-vacia">
+        <div class="state-icon">💬</div>
+        <h3>Conversación nueva</h3>
+        <p>Todavía no has realizado una consulta. Selecciona una de las preguntas de ejemplo para comenzar.</p>
+      </section>
+
+      <section class="estado loading-state" id="respuesta-carga">
+        <div class="mensaje usuario">¿Puedes revisar la información?</div>
+        <div class="mensaje asistente"><strong>Asistente del clan</strong>
+          <div class="typing"><i></i><i></i><i></i></div>
+          <p>Revisando la información de demostración...</p>
+        </div>
+        <p class="state-note">Estado de carga ilustrativo. No se realiza una búsqueda real.</p>
+        <a class="back-link" href="#consultas">Volver a las preguntas</a>
+      </section>
+
+      <section class="estado answer-state" id="respuesta-libros">
+        <div class="mensaje usuario">¿Qué libros hay disponibles?</div>
+        <div class="mensaje asistente"><strong>Asistente del clan</strong>
+          <p>En el catálogo de demostración aparece <strong>“Pensar como programador”</strong>, de Lucía Restrepo,
+            marcado como disponible. Este registro es un ejemplo y no confirma disponibilidad real.</p>
+          <p class="fuente">Fuente: <a href="#source-info">Catálogo de demostración de Biblioteca RIWI</a>.</p>
+        </div>
+        <p class="state-note">Respuesta de ejemplo basada en un registro ficticio.</p>
+        <a class="back-link" href="#consultas">Volver a las preguntas</a>
+      </section>
+
+      <section class="estado error-state" id="respuesta-direccion">
+        <div class="mensaje usuario">¿Cuál es la dirección exacta de la biblioteca?</div>
+        <div class="mensaje asistente error"><strong>No tengo ese dato.</strong>
+          <p>No contamos con una dirección oficial verificada en esta maqueta. Prefiero no inventar información.
+            Puedes consultar directamente al equipo de la biblioteca.</p>
+          <p class="fuente">Fuente: información oficial no disponible. Se requiere confirmación humana.</p>
+          <a class="humano" href="#human">Hablar con una persona</a>
+        </div>
+        <p class="state-note">Error honesto: el asistente reconoce que no tiene información suficiente.</p>
+        <a class="back-link" href="#consultas">Volver a las preguntas</a>
+      </section>
+
+      <section class="estado loan-state" id="respuesta-prestamo">
+        <div class="mensaje usuario">¿Cómo puedo solicitar un préstamo?</div>
+        <div class="mensaje asistente error"><strong>Necesito confirmar esa información.</strong>
+          <p>Esta maqueta no tiene acceso al reglamento oficial de préstamos de Biblioteca RIWI. Para conocer los
+            requisitos y el procedimiento, te recomiendo consultar con el equipo de la biblioteca.</p>
+          <a class="humano" href="#human">Hablar con una persona</a>
+        </div>
+        <a class="back-link" href="#consultas">Volver a las preguntas</a>
+      </section>
+
+      <section class="estado duration-state" id="respuesta-duracion">
+        <div class="mensaje usuario">¿Cuántos días puedo tener un libro?</div>
+        <div class="mensaje asistente error"><strong>No tengo ese dato verificado.</strong>
+          <p>No cuento con información oficial sobre la duración de los préstamos. Prefiero no darte un plazo
+            incorrecto. Puedes confirmarlo con el personal de la biblioteca.</p>
+          <a class="humano" href="#human">Hablar con una persona</a>
+        </div>
+        <a class="back-link" href="#consultas">Volver a las preguntas</a>
+      </section>
+
+      <section class="estado renew-state" id="respuesta-renovacion">
+        <div class="mensaje usuario">¿Puedo renovar un préstamo?</div>
+        <div class="mensaje asistente error"><strong>Necesito confirmarlo.</strong>
+          <p>No tengo acceso a las políticas de renovación. Para evitar darte información equivocada, te recomiendo
+            consultar con el equipo de la biblioteca.</p>
+          <a class="humano" href="#human">Hablar con una persona</a>
+        </div>
+        <a class="back-link" href="#consultas">Volver a las preguntas</a>
+      </section>
+
+      <section class="estado register-state" id="respuesta-inscripcion">
+        <div class="mensaje usuario">¿Qué necesito para inscribirme?</div>
+        <div class="mensaje asistente error"><strong>No tengo los requisitos oficiales.</strong>
+          <p>Los requisitos de inscripción no están disponibles en esta maqueta. El equipo de la biblioteca puede
+            orientarte sobre el proceso.</p>
+          <a class="humano" href="#human">Hablar con una persona</a>
+        </div>
+        <a class="back-link" href="#consultas">Volver a las preguntas</a>
+      </section>
+
+      <section class="estado programming-state" id="respuesta-programacion">
+        <div class="mensaje usuario">¿Tienen libros de programación?</div>
+        <div class="mensaje asistente"><strong>Asistente del clan</strong>
+          <p>En el catálogo de demostración aparece el libro <strong>“Pensar como programador”</strong>, de
+            Lucía Restrepo. Recuerda que es un registro ficticio y no confirma que existan libros de programación
+            disponibles en la biblioteca real.</p>
+          <p class="fuente">Fuente: <a href="#source-info">Catálogo de demostración de Biblioteca RIWI</a>.</p>
+        </div>
+        <a class="back-link" href="#consultas">Volver a las preguntas</a>
+      </section>
+    </section>
+
+    <form class="formulario" action="#inicio" method="get">
+      <label for="demo-question">¿Qué te gustaría preguntarme?</label>
+      <input type="text" id="demo-question" name="pregunta" placeholder="Ej. ¿Cómo puedo solicitar un préstamo?"
+        disabled>
+      <button type="button" disabled>Enviar</button>
+      <small>Campo ilustrativo: esta versión HTML/CSS no procesa preguntas escritas por el usuario.</small>
+    </form>
+
+    <section class="human-card" id="human">
+      <div class="human-symbol">👤</div>
+      <div class="human-copy">
+        <h2>¿Necesitas ayuda de una persona?</h2>
+        <p>Si necesitas confirmar horarios, dirección, préstamos o información que no esté disponible, solicita
+          orientación al equipo de la biblioteca.</p>
+      </div>
+      <a class="humano" href="mailto:contacto@biblioteca-riwi.example?subject=Consulta%20Biblioteca%20RIWI">Hablar con
+        un coach</a>
+      <small>Correo ilustrativo: reemplázalo por el canal oficial antes de publicar.</small>
+    </section>
+
+    <footer id="source-info">
+      <span>Biblioteca RIWI · Trayecto 2 · Semana 1 de IA</span>
+      <span>Maqueta académica HTML + CSS</span>
+    </footer>
+  </main>
+</body>
+
+</html>
